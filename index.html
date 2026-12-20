@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Komitmen Faskes PKH - Gn. Picung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- html2pdf.js untuk Unduh PDF Landscape -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        royal: '#0A14A8',
+                        royalDark: '#060B6E',
+                        skyFab: '#4DA8DA',
+                        softBg: '#EDF1FC'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #E2E8F8; font-family: 'Inter', sans-serif; }
+        .app-shell {
+            max-width: 440px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background: #F4F6FC;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(10, 20, 168, 0.15);
+            overflow-x: hidden;
+        }
+        .header-curve {
+            background: linear-gradient(145deg, #040852 0%, #0A14A8 52%, #1D34E8 100%);
+            border-bottom-left-radius: 36px;
+            border-bottom-right-radius: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-curve::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 170px;
+            height: 170px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.07);
+            pointer-events: none;
+        }
+        .menu-card {
+            background: #FFFFFF;
+            border-radius: 22px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .menu-card:active { transform: scale(0.96); }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            height: 68px;
+            background: #0A14A8;
+            border-top-left-radius: 26px;
+            border-top-right-radius: 26px;
+            box-shadow: 0 -6px 24px rgba(10, 20, 168, 0.25);
+            z-index: 40;
+        }
+        .fab-center {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 62px;
+            height: 62px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #56B8EC 0%, #3A9BDC 100%);
+            border: 5px solid #F4F6FC;
+            box-shadow: 0 8px 18px rgba(58, 155, 220, 0.45);
+        }
+        .hidden-view { display: none !important; }
+        /* Styling Tabel Laporan Resmi (PDF & Excel) */
+        .report-table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 9px; color: #111827; }
+        .report-table th { background-color: #0B1528; color: #FFE600; border: 1px solid #334155; padding: 5px 3px; text-align: center; font-weight: 700; }
+        .report-table td { border: 1px solid #94A3B8; padding: 4px 3px; vertical-align: middle; }
+        .report-table tr:nth-child(even) td { background-color: #F8FAFC; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <div class="app-shell flex flex-col">
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-xl text-xs font-semibold text-white shadow-xl transition-all duration-300 max-w-[90%] text-center"></div>
+
+        <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+        <section id="view-login" class="flex-1 flex flex-col bg-gradient-to-b from-royalDark via-royal to-blue-800 p-6 justify-center min-h-screen">
+            <div class="bg-white rounded-3xl p-6 shadow-2xl">
+                <!-- 2 Slot Logo Permanen -->
+                <div class="flex items-center justify-between gap-3 mb-5 px-2">
+                    <img id="login-logo-1" src="https://placehold.co/80x80/0A14A8/FFFFFF?text=PKH" alt="Logo PKH" class="w-14 h-14 object-contain rounded-xl border border-slate-100 bg-slate-50 p-1">
+                    <div class="text-center flex-1">
+                        <p class="text-[10px] font-bold text-royal uppercase tracking-wider">KPM PKH</p>
+                        <h1 class="text-sm font-extrabold text-slate-900 leading-tight">GN. PICUNG</h1>
+                        <p class="text-[10px] text-slate-500">Kec. Pamijahan</p>
+                    </div>
+                    <img id="login-logo-2" src="https://placehold.co/80x80/059669/FFFFFF?text=DESA" alt="Logo Desa" class="w-14 h-14 object-contain rounded-xl border border-slate-100 bg-slate-50 p-1">
+                </div>
+
+                <div class="text-center mb-5">
+                    <h2 class="text-base font-bold text-slate-800">Verifikasi Komitmen Faskes</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Balita, Lansia & Disabilitas</p>
+                </div>
+
+                <form onsubmit="handleLogin(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Username</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                            <input type="text" id="login-user" value="admin" required placeholder="Masukkan username"
+                                class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal focus:bg-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                            <input type="password" id="login-pass" value="pkhgnpicung" required placeholder="Masukkan password"
+                                class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal focus:bg-white">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-royal hover:bg-royalDark text-white font-bold text-sm py-3 rounded-xl shadow-lg shadow-blue-900/30 transition mt-2">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk Aplikasi
+                    </button>
+                </form>
+                <p class="text-[10px] text-center text-slate-400 mt-4">Default: <b>admin</b> / <b>pkhgnpicung</b></p>
+            </div>
+        </section>
+
+        <!-- ==================== MAIN APP CONTAINER ==================== -->
+        <div id="main-app" class="hidden-view flex-1 flex flex-col pb-24">
+
+            <!-- 2. DASHBOARD -->
+            <section id="view-dashboard" class="flex-1">
+                <div class="header-curve px-5 pt-5 pb-12 text-white relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <img id="dash-logo-1" src="https://placehold.co/48x48/FFFFFF/0A14A8?text=PKH" class="w-9 h-9 object-contain bg-white rounded-xl p-0.5 shadow">
+                            <img id="dash-logo-2" src="https://placehold.co/48x48/FFFFFF/059669?text=DESA" class="w-9 h-9 object-contain bg-white rounded-xl p-0.5 shadow">
+                        </div>
+                        <button onclick="openView('admin')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" title="Pengaturan Admin & Logo">
+                            <i class="fa-solid fa-user-gear text-sm"></i>
+                        </button>
+                    </div>
+                    <h1 class="text-xl font-extrabold tracking-tight">Dashboard</h1>
+                    <p class="text-xs text-blue-100 mt-0.5">KPM PKH Desa Gunung Picung &bull; Tahun <span id="dash-active-year" class="font-bold text-yellow-300">2026</span></p>
+                    <div class="grid grid-cols-3 gap-2 mt-4">
+                        <div class="bg-white/15 backdrop-blur rounded-2xl p-2.5 text-center">
+                            <p class="text-lg font-extrabold" id="stat-balita">0</p>
+                            <p class="text-[10px] text-blue-100">Balita</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur rounded-2xl p-2.5 text-center">
+                            <p class="text-lg font-extrabold" id="stat-lansia">0</p>
+                            <p class="text-[10px] text-blue-100">Lansia</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur rounded-2xl p-2.5 text-center">
+                            <p class="text-lg font-extrabold" id="stat-disabilitas">0</p>
+                            <p class="text-[10px] text-blue-100">Disabilitas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Menu 2x3 -->
+                <div class="px-5 -mt-6 grid grid-cols-2 gap-3.5">
+                    <button onclick="openFormNew('Balita')" class="menu-card p-4 flex flex-col items-center text-center gap-2">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-baby"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-800">Input Balita</span>
+                        <span class="text-[10px] text-slate-400">TB, BB, LiKA, LiLA, Vit A</span>
+                    </button>
+
+                    <button onclick="openFormNew('Lansia')" class="menu-card p-4 flex flex-col items-center text-center gap-2">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-person-cane"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-800">Input Lansia</span>
+                        <span class="text-[10px] text-slate-400">BB, Tensi, Gula Darah</span>
+                    </button>
+
+                    <button onclick="openFormNew('Disabilitas')" class="menu-card p-4 flex flex-col items-center text-center gap-2">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-wheelchair"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-800">Input Disabilitas</span>
+                        <span class="text-[10px] text-slate-400">Pemeriksaan Lengkap</span>
+                    </button>
+
+                    <button onclick="openView('rekap')" class="menu-card p-4 flex flex-col items-center text-center gap-2">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-table-list"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-800">Data Rekap</span>
+                        <span class="text-[10px] text-slate-400">Cari, Edit & Kolosal</span>
+                    </button>
+
+                    <button onclick="openView('export')" class="menu-card p-4 flex flex-col items-center text-center gap-2">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-800">Cetak & Excel</span>
+                        <span class="text-[10px] text-slate-400">PDF Landscape & .xls</span>
+                    </button>
+
+                    <button onclick="openView('admin')" class="menu-card p-4 flex flex-col items-center text-center gap-2">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-800">Admin & Logo</span>
+                        <span class="text-[10px] text-slate-400">2 Logo & Tahun Manual</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. FORM INPUT DATA -->
+            <section id="view-form" class="hidden-view flex-1 px-4 pt-4">
+                <div class="flex items-center gap-3 mb-4">
+                    <button onclick="openView('dashboard')" class="w-9 h-9 rounded-xl bg-white shadow flex items-center justify-center text-royal">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <div>
+                        <h2 id="form-title" class="text-base font-extrabold text-slate-900">Input Pemeriksaan Balita</h2>
+                        <p class="text-[11px] text-slate-500">Lengkapi data KPM & hasil pemeriksaan</p>
+                    </div>
+                </div>
+
+                <form id="form-pemeriksaan" onsubmit="handleSaveRecord(event)" class="space-y-3">
+                    <input type="hidden" id="inp-id">
+                    <input type="hidden" id="inp-kategori" value="Balita">
+
+                    <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Posyandu</label>
+                            <input type="text" id="inp-posyandu" placeholder="Contoh: POSYANDU NUSA INDAH 07"
+                                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal focus:bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama KPM / Pengurus <span class="text-red-500">*</span></label>
+                            <input type="text" id="inp-kpm" required placeholder="Nama Lengkap KPM"
+                                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal focus:bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">NIK KK <span class="text-red-500">*</span></label>
+                            <input type="text" id="inp-nik" required placeholder="16 Digit NIK"
+                                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal focus:bg-white">
+                        </div>
+                        <div>
+                            <label id="lbl-sasaran" class="block text-xs font-semibold text-slate-600 mb-1">Nama Balita <span class="text-red-500">*</span></label>
+                            <input type="text" id="inp-sasaran" required placeholder="Nama Lengkap Sasaran"
+                                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal focus:bg-white">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Kelamin (JK)</label>
+                                <select id="inp-jk" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal">
+                                    <option value="L">L (Laki-laki)</option>
+                                    <option value="P">P (Perempuan)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan (KET)</label>
+                                <select id="inp-ket" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal">
+                                    <option value="KOMITMEN">KOMITMEN</option>
+                                    <option value="TIDAK KOMITMEN">TIDAK KOMITMEN</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun <span class="text-red-500">*</span></label>
+                            <select id="inp-tahun" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Periode <span class="text-red-500">*</span></label>
+                            <select id="inp-periode" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal">
+                                <option value="Tahap 1">Tahap 1 : Jan, Pebruari, Maret</option>
+                                <option value="Tahap 2">Tahap 2 : April, Mei, Juni</option>
+                                <option value="Tahap 3">Tahap 3 : Juli, Agustus, Sept</option>
+                                <option value="Tahap 4">Tahap 4 : Oktober, Nop, Desember</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Bulan Pemeriksaan <span class="text-red-500">*</span></label>
+                            <select id="inp-bulan" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal">
+                                <option value="Januari">Januari</option>
+                                <option value="Pebruari">Pebruari</option>
+                                <option value="Maret">Maret</option>
+                                <option value="April">April</option>
+                                <option value="Mei">Mei</option>
+                                <option value="Juni">Juni</option>
+                                <option value="Juli">Juli</option>
+                                <option value="Agustus">Agustus</option>
+                                <option value="September">September</option>
+                                <option value="Oktober">Oktober</option>
+                                <option value="Nopember">Nopember</option>
+                                <option value="Desember">Desember</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Pemeriksaan <span class="text-red-500">*</span></label>
+                            <input type="date" id="inp-tanggal" required
+                                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal focus:bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Hasil Pemeriksaan -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+                        <p class="text-xs font-bold text-royal flex items-center gap-1.5">
+                            <i class="fa-solid fa-stethoscope"></i> HASIL PEMERIKSAAN FISIK & LAYANAN
+                        </p>
+
+                        <!-- Input Balita / Disabilitas -->
+                        <div id="fields-balita-dis" class="space-y-3">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">TB (cm)</label>
+                                    <input type="text" id="inp-tb" placeholder="85.5" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">BB (kg)</label>
+                                    <input type="text" id="inp-bb-bd" placeholder="12.4" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Lingkar Kepala (cm)</label>
+                                    <input type="text" id="inp-like" placeholder="47.0" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Lingkar Lengan (cm)</label>
+                                    <input type="text" id="inp-lila" placeholder="15.2" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between py-1 border-t border-slate-100">
+                                <span class="text-xs font-semibold text-slate-700">Imunisasi</span>
+                                <div class="flex gap-4 text-xs">
+                                    <label class="flex items-center gap-1"><input type="radio" name="imunisasi" value="Ya"> Ya</label>
+                                    <label class="flex items-center gap-1"><input type="radio" name="imunisasi" value="Tidak" checked> Tidak</label>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between py-1 border-t border-slate-100">
+                                <span class="text-xs font-semibold text-slate-700">Vit A</span>
+                                <div class="flex gap-4 text-xs">
+                                    <label class="flex items-center gap-1"><input type="radio" name="vitA" value="Ya"> Ya</label>
+                                    <label class="flex items-center gap-1"><input type="radio" name="vitA" value="Tidak" checked> Tidak</label>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between py-1 border-t border-slate-100">
+                                <span class="text-xs font-semibold text-slate-700">Obat Cacing</span>
+                                <div class="flex gap-4 text-xs">
+                                    <label class="flex items-center gap-1"><input type="radio" name="obatCacing" value="Ya"> Ya</label>
+                                    <label class="flex items-center gap-1"><input type="radio" name="obatCacing" value="Tidak" checked> Tidak</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input Lansia -->
+                        <div id="fields-lansia" class="hidden space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">BB (kg)</label>
+                                <input type="text" id="inp-bb-l" placeholder="58.0" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tensi (mmHg)</label>
+                                <input type="text" id="inp-tensi" placeholder="130/80" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Cek Gula Darah (mg/dL)</label>
+                                <input type="text" id="inp-gd" placeholder="115" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-royal hover:bg-royalDark text-white font-bold text-sm py-3 rounded-2xl shadow-lg transition">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Data Pemeriksaan
+                    </button>
+                </form>
+            </section>
+
+            <!-- 4. DATA REKAP -->
+            <section id="view-rekap" class="hidden-view flex-1 px-4 pt-4">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">Data Rekap</h2>
+                        <p class="text-[11px] text-slate-500">Total ditampilkan: <strong id="rekap-count" class="text-royal">0</strong> data</p>
+                    </div>
+                    <button type="button" onclick="confirmBulkDelete()" class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-[11px] font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1">
+                        <i class="fa-solid fa-trash-can"></i> Hapus Kolosal
+                    </button>
+                </div>
+
+                <!-- Aksi Cepat: Tambah Data, Template & Upload Kolosal -->
+                <div class="flex flex-wrap gap-2 mb-2">
+                    <button type="button" onclick="openFormNew('Balita')" class="flex-1 bg-royal hover:bg-royalDark text-white text-xs font-semibold py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> Tambah Data
+                    </button>
+                    <button type="button" onclick="document.getElementById('inp-upload-kolosal').click()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-2.5 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-arrow-up"></i> Upload Kolosal
+                    </button>
+                    <input type="file" id="inp-upload-kolosal" accept=".csv" class="hidden" onchange="handleBulkUpload(event)">
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 mb-3">
+                    <button type="button" onclick="downloadTemplateCSV('Balita')" class="bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-semibold py-2 px-2 rounded-xl shadow transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-file-arrow-down"></i> Template Balita
+                    </button>
+                    <button type="button" onclick="downloadTemplateCSV('Lansia')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold py-2 px-2 rounded-xl shadow transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-file-arrow-down"></i> Template Lansia
+                    </button>
+                    <button type="button" onclick="downloadTemplateCSV('Disabilitas')" class="bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-semibold py-2 px-2 rounded-xl shadow transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-file-arrow-down"></i> Template Disab.
+                    </button>
+                </div>
+
+                <!-- Search & Filter -->
+                <div class="bg-white rounded-2xl p-3 shadow-sm space-y-2 mb-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                        <input type="text" id="filter-search" oninput="renderRekapList()" placeholder="Cari nama KPM, sasaran, NIK, posyandu..."
+                            class="w-full pl-8 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal">
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <select id="filter-kat" onchange="renderRekapList()" class="px-2 py-1.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg">
+                            <option value="">Semua Kategori</option>
+                            <option value="Balita">Balita</option>
+                            <option value="Lansia">Lansia</option>
+                            <option value="Disabilitas">Disabilitas</option>
+                        </select>
+                        <select id="filter-periode" onchange="renderRekapList()" class="px-2 py-1.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg">
+                            <option value="">Semua Tahap</option>
+                            <option value="Tahap 1">Tahap 1</option>
+                            <option value="Tahap 2">Tahap 2</option>
+                            <option value="Tahap 3">Tahap 3</option>
+                            <option value="Tahap 4">Tahap 4</option>
+                        </select>
+                        <select id="filter-tahun" onchange="renderRekapList()" class="px-2 py-1.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg"></select>
+                    </div>
+                </div>
+
+                <!-- List Data -->
+                <div id="rekap-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- 5. EXPORT & CETAK PDF / EXCEL -->
+            <section id="view-export" class="hidden-view flex-1 px-4 pt-4">
+                <div class="flex items-center gap-3 mb-4">
+                    <button onclick="openView('dashboard')" class="w-9 h-9 rounded-xl bg-white shadow flex items-center justify-center text-royal">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">Cetak & Export Laporan</h2>
+                        <p class="text-[11px] text-slate-500">PDF Landscape & Excel (.xls)</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3 mb-4">
+                    <p class="text-xs font-bold text-slate-700">Filter Laporan</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <select id="exp-kat" class="px-2 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="">Semua Kategori</option>
+                            <option value="Balita">Balita</option>
+                            <option value="Lansia">Lansia</option>
+                            <option value="Disabilitas">Disabilitas</option>
+                        </select>
+                        <select id="exp-periode" class="px-2 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+                            <option value="">Semua Tahap</option>
+                            <option value="Tahap 1">Tahap 1</option>
+                            <option value="Tahap 2">Tahap 2</option>
+                            <option value="Tahap 3">Tahap 3</option>
+                            <option value="Tahap 4">Tahap 4</option>
+                        </select>
+                        <select id="exp-tahun" class="px-2 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl"></select>
+                    </div>
+
+                    <button type="button" onclick="downloadPDF()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-file-pdf text-sm"></i> Unduh Laporan Resmi PDF (.pdf)
+                    </button>
+                    <button type="button" onclick="printReportWindow()" class="w-full bg-royal hover:bg-royalDark text-white font-bold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-print text-sm"></i> Cetak Laporan Resmi (Print)
+                    </button>
+                    <button type="button" onclick="exportExcel()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-file-excel text-sm"></i> Export Excel (.xls)
+                    </button>
+                </div>
+            </section>
+
+            <!-- 6. ADMIN: 2 LOGO PERMANEN & TAHUN MANUAL -->
+            <section id="view-admin" class="hidden-view flex-1 px-4 pt-4">
+                <div class="flex items-center gap-3 mb-4">
+                    <button onclick="openView('dashboard')" class="w-9 h-9 rounded-xl bg-white shadow flex items-center justify-center text-royal">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-base font-extrabold text-slate-900">Pengaturan Admin</h2>
+                        <p class="text-[11px] text-slate-500">2 Logo Permanen & Kelola Tahun</p>
+                    </div>
+                </div>
+
+                <!-- Upload 2 Logo -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm space-y-4 mb-4">
+                    <p class="text-xs font-bold text-royal"><i class="fa-solid fa-images mr-1"></i> Upload 2 Logo Permanen</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="border border-dashed border-slate-300 rounded-2xl p-3 text-center bg-slate-50">
+                            <img id="adm-logo-1" src="https://placehold.co/80x80/0A14A8/FFFFFF?text=PKH" class="w-16 h-16 object-contain mx-auto mb-2 rounded-lg bg-white p-1 border">
+                            <p class="text-[10px] font-bold text-slate-700 mb-2">Logo Kiri (PKH)</p>
+                            <label class="cursor-pointer bg-royal text-white text-[10px] font-semibold px-3 py-1.5 rounded-lg inline-block">
+                                Pilih File
+                                <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 1)">
+                            </label>
+                        </div>
+                        <div class="border border-dashed border-slate-300 rounded-2xl p-3 text-center bg-slate-50">
+                            <img id="adm-logo-2" src="https://placehold.co/80x80/059669/FFFFFF?text=DESA" class="w-16 h-16 object-contain mx-auto mb-2 rounded-lg bg-white p-1 border">
+                            <p class="text-[10px] font-bold text-slate-700 mb-2">Logo Kanan (Desa)</p>
+                            <label class="cursor-pointer bg-emerald-600 text-white text-[10px] font-semibold px-3 py-1.5 rounded-lg inline-block">
+                                Pilih File
+                                <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 2)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Tahun Manual -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3 mb-4">
+                    <p class="text-xs font-bold text-royal"><i class="fa-solid fa-calendar-days mr-1"></i> Kelola Tahun Manual</p>
+                    <div class="flex gap-2">
+                        <input type="text" id="inp-new-year" placeholder="Contoh: 2027" maxlength="4"
+                            class="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-royal">
+                        <button type="button" onclick="addYearManual()" class="bg-royal text-white text-xs font-bold px-4 py-2 rounded-xl">Tambah</button>
+                    </div>
+                    <div id="year-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <button type="button" onclick="handleLogout()" class="w-full bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs py-3 rounded-2xl border border-red-200 transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar (Logout)
+                </button>
+            </section>
+
+            <!-- BOTTOM NAVIGATION BAR -->
+            <nav class="bottom-nav flex items-center justify-around px-6 text-white/80">
+                <button onclick="openView('dashboard')" class="flex flex-col items-center gap-0.5 hover:text-white">
+                    <i class="fa-solid fa-house text-base"></i>
+                    <span class="text-[10px] font-medium">Home</span>
+                </button>
+                <div class="w-16"></div>
+                <button onclick="openView('export')" class="flex flex-col items-center gap-0.5 hover:text-white">
+                    <i class="fa-solid fa-print text-base"></i>
+                    <span class="text-[10px] font-medium">Cetak</span>
+                </button>
+                <button onclick="openView('rekap')" class="fab-center flex items-center justify-center text-white" title="Data Rekap & Filter">
+                    <i class="fa-solid fa-filter text-lg"></i>
+                </button>
+            </nav>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================== STATE & STORAGE KEYS ====================
+        const KEY_RECORDS = 'pkh_gn_picung_records_v3';
+        const KEY_YEARS = 'pkh_gn_picung_years_v3';
+        const KEY_ACTIVE_YEAR = 'pkh_gn_picung_active_year_v3';
+        const KEY_LOGO_1 = 'pkh_gn_picung_logo_1';
+        const KEY_LOGO_2 = 'pkh_gn_picung_logo_2';
+
+        let records = [];
+        let years = ['2024', '2025', '2026', '2027'];
+        let activeYear = '2026';
+
+        const PERIODE_LABELS = {
+            'Tahap 1': 'Tahap 1 (Januari - Maret)',
+            'Tahap 2': 'Tahap 2 (April - Juni)',
+            'Tahap 3': 'Tahap 3 (Juli - September)',
+            'Tahap 4': 'Tahap 4 (Oktober - Desember)'
+        };
+
+        // ==================== INIT ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            applyLogos();
+            renderYearOptions();
+            renderDashboard();
+            renderRekapList();
+        });
+
+        function loadState() {
+            try {
+                const savedRec = localStorage.getItem(KEY_RECORDS);
+                if (savedRec) {
+                    records = JSON.parse(savedRec);
+                } else {
+                    records = [
+                        { id: 'demo-1', kategori: 'Balita', posyandu: 'POSYANDU NUSA INDAH 07', namaKpm: 'SITI AMINAH', nik: '3201170101010001', namaSasaran: 'MUHAMMAD ALIF', jk: 'L', ket: 'KOMITMEN', tahun: '2026', periode: 'Tahap 1', bulan: 'Januari', tanggal: '2026-01-15', bb: '12.2', tb: '85.5', lingkarKepala: '47.5', lingkarLengan: '15.4', imunisasi: 'Ya', vitA: 'Ya', obatCacing: 'Ya', tensi: '', gulaDarah: '' },
+                        { id: 'demo-2', kategori: 'Lansia', posyandu: 'POSYANDU NUSA INDAH 07', namaKpm: 'AHMAD SURYADI', nik: '3201170202020002', namaSasaran: 'MBAH SURYADI', jk: 'L', ket: 'KOMITMEN', tahun: '2026', periode: 'Tahap 1', bulan: 'Pebruari', tanggal: '2026-02-12', bb: '58.0', tb: '', lingkarKepala: '', lingkarLengan: '', imunisasi: '', vitA: '', obatCacing: '', tensi: '130/80', gulaDarah: '115' }
+                    ];
+                }
+                const savedYears = localStorage.getItem(KEY_YEARS);
+                if (savedYears) years = JSON.parse(savedYears);
+                const savedActive = localStorage.getItem(KEY_ACTIVE_YEAR);
+                if (savedActive && years.includes(savedActive)) activeYear = savedActive;
+            } catch (e) {
+                console.error('Gagal memuat localStorage:', e);
+            }
+        }
+
+        function saveRecords() {
+            try { localStorage.setItem(KEY_RECORDS, JSON.stringify(records)); } catch (e) { console.error(e); }
+        }
+
+        function esc(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        function showToast(msg, type = 'success') {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-xl text-xs font-semibold text-white shadow-xl transition-all duration-300 max-w-[90%] text-center ${type === 'error' ? 'bg-red-600' : 'bg-emerald-600'}`;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 2800);
+        }
+
+        // ==================== LOGIN & NAVIGASI ====================
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            if (u === 'admin' && p === 'pkhgnpicung') {
+                document.getElementById('view-login').classList.add('hidden-view');
+                document.getElementById('main-app').classList.remove('hidden-view');
+                openView('dashboard');
+                showToast('Selamat datang, Admin PKH Gn. Picung!');
+            } else {
+                showToast('Username atau password salah!', 'error');
+            }
+        }
+
+        function handleLogout() {
+            document.getElementById('main-app').classList.add('hidden-view');
+            document.getElementById('view-login').classList.remove('hidden-view');
+        }
+
+        function openView(name) {
+            ['dashboard', 'form', 'rekap', 'export', 'admin'].forEach(v => {
+                const sec = document.getElementById('view-' + v);
+                if (sec) sec.classList.toggle('hidden-view', v !== name);
+            });
+            if (name === 'dashboard') renderDashboard();
+            if (name === 'rekap') renderRekapList();
+            if (name === 'admin') renderYearList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== LOGO PERMANEN ====================
+        function applyLogos() {
+            const l1 = localStorage.getItem(KEY_LOGO_1);
+            const l2 = localStorage.getItem(KEY_LOGO_2);
+            if (l1) ['login-logo-1', 'dash-logo-1', 'adm-logo-1'].forEach(id => { const el = document.getElementById(id); if (el) el.src = l1; });
+            if (l2) ['login-logo-2', 'dash-logo-2', 'adm-logo-2'].forEach(id => { const el = document.getElementById(id); if (el) el.src = l2; });
+        }
+
+        function handleLogoUpload(event, slot) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    localStorage.setItem(slot === 1 ? KEY_LOGO_1 : KEY_LOGO_2, e.target.result);
+                    applyLogos();
+                    showToast(`Logo ${slot === 1 ? 'Kiri' : 'Kanan'} berhasil disimpan permanen!`);
+                } catch (err) {
+                    showToast('Ukuran gambar terlalu besar untuk penyimpanan browser.', 'error');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==================== TAHUN MANUAL ====================
+        function renderYearOptions() {
+            const sorted = [...years].sort();
+            const dashYear = document.getElementById('dash-active-year');
+            if (dashYear) dashYear.textContent = activeYear;
+
+            const inpTahun = document.getElementById('inp-tahun');
+            if (inpTahun) inpTahun.innerHTML = sorted.map(y => `<option value="${y}" ${y === activeYear ? 'selected' : ''}>${y}</option>`).join('');
+
+            const filterTahun = document.getElementById('filter-tahun');
+            if (filterTahun) filterTahun.innerHTML = `<option value="">Semua Tahun</option>` + sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+
+            const expTahun = document.getElementById('exp-tahun');
+            if (expTahun) expTahun.innerHTML = `<option value="">Semua Tahun</option>` + sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+        }
+
+        function renderYearList() {
+            const box = document.getElementById('year-list');
+            if (!box) return;
+            box.innerHTML = years.sort().map(y => `
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold ${y === activeYear ? 'bg-royal text-white border-royal' : 'bg-slate-50 text-slate-700 border-slate-200'}">
+                    <button type="button" onclick="setActiveYear('${y}')">${y}</button>
+                    ${years.length > 1 ? `<button type="button" onclick="deleteYear('${y}')" class="ml-1 opacity-70 hover:opacity-100">&times;</button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function addYearManual() {
+            const val = document.getElementById('inp-new-year').value.trim();
+            if (!/^\d{4}$/.test(val)) { showToast('Masukkan 4 digit tahun yang valid.', 'error'); return; }
+            if (years.includes(val)) { showToast('Tahun sudah ada!', 'error'); return; }
+            years.push(val);
+            activeYear = val;
+            localStorage.setItem(KEY_YEARS, JSON.stringify(years));
+            localStorage.setItem(KEY_ACTIVE_YEAR, activeYear);
+            document.getElementById('inp-new-year').value = '';
+            renderYearOptions();
+            renderYearList();
+            showToast(`Tahun ${val} ditambahkan & diaktifkan!`);
+        }
+
+        function setActiveYear(y) {
+            activeYear = y;
+            localStorage.setItem(KEY_ACTIVE_YEAR, activeYear);
+            renderYearOptions();
+            renderYearList();
+            showToast(`Tahun aktif diubah ke ${y}`);
+        }
+
+        function deleteYear(y) {
+            years = years.filter(item => item !== y);
+            if (activeYear === y) activeYear = years[0] || '2026';
+            localStorage.setItem(KEY_YEARS, JSON.stringify(years));
+            localStorage.setItem(KEY_ACTIVE_YEAR, activeYear);
+            renderYearOptions();
+            renderYearList();
+        }
+
+        // ==================== DASHBOARD ====================
+        function renderDashboard() {
+            document.getElementById('stat-balita').textContent = records.filter(r => r.kategori === 'Balita').length;
+            document.getElementById('stat-lansia').textContent = records.filter(r => r.kategori === 'Lansia').length;
+            document.getElementById('stat-disabilitas').textContent = records.filter(r => r.kategori === 'Disabilitas').length;
+        }
+
+        // ==================== FORM INPUT ====================
+        function openFormNew(kategori) {
+            const form = document.getElementById('form-pemeriksaan');
+            if (form) form.reset();
+            document.getElementById('inp-id').value = '';
+            document.getElementById('inp-kategori').value = kategori;
+            document.getElementById('form-title').textContent = `Input Pemeriksaan ${kategori}`;
+            document.getElementById('lbl-sasaran').innerHTML = `Nama ${kategori} <span class="text-red-500">*</span>`;
+            document.getElementById('inp-tahun').value = activeYear;
+            document.getElementById('inp-tanggal').value = new Date().toISOString().split('T')[0];
+
+            const isLansia = kategori === 'Lansia';
+            document.getElementById('fields-balita-dis').classList.toggle('hidden', isLansia);
+            document.getElementById('fields-lansia').classList.toggle('hidden', !isLansia);
+            openView('form');
+        }
+
+        function editRecord(id) {
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+            openFormNew(rec.kategori);
+            document.getElementById('form-title').textContent = `Edit Data ${rec.kategori}`;
+            document.getElementById('inp-id').value = rec.id;
+            document.getElementById('inp-posyandu').value = rec.posyandu || '';
+            document.getElementById('inp-kpm').value = rec.namaKpm || '';
+            document.getElementById('inp-nik').value = rec.nik || '';
+            document.getElementById('inp-sasaran').value = rec.namaSasaran || '';
+            document.getElementById('inp-jk').value = rec.jk || 'L';
+            document.getElementById('inp-ket').value = rec.ket || 'KOMITMEN';
+            document.getElementById('inp-tahun').value = rec.tahun || activeYear;
+            document.getElementById('inp-periode').value = rec.periode || 'Tahap 1';
+            document.getElementById('inp-bulan').value = rec.bulan || 'Januari';
+            document.getElementById('inp-tanggal').value = rec.tanggal || '';
+
+            if (rec.kategori === 'Lansia') {
+                document.getElementById('inp-bb-l').value = rec.bb || '';
+                document.getElementById('inp-tensi').value = rec.tensi || '';
+                document.getElementById('inp-gd').value = rec.gulaDarah || '';
+            } else {
+                document.getElementById('inp-tb').value = rec.tb || '';
+                document.getElementById('inp-bb-bd').value = rec.bb || '';
+                document.getElementById('inp-like').value = rec.lingkarKepala || '';
+                document.getElementById('inp-lila').value = rec.lingkarLengan || '';
+                const setRadio = (name, val) => {
+                    const r = document.querySelector(`input[name="${name}"][value="${val || 'Tidak'}"]`);
+                    if (r) r.checked = true;
+                };
+                setRadio('imunisasi', rec.imunisasi);
+                setRadio('vitA', rec.vitA);
+                setRadio('obatCacing', rec.obatCacing);
+            }
+        }
+
+        function handleSaveRecord(e) {
+            e.preventDefault();
+            try {
+                const id = document.getElementById('inp-id').value;
+                const kategori = document.getElementById('inp-kategori').value;
+                const isLansia = kategori === 'Lansia';
+                const getRadio = (name) => {
+                    const el = document.querySelector(`input[name="${name}"]:checked`);
+                    return el ? el.value : 'Tidak';
+                };
+
+                const rec = {
+                    id: id || ('rec-' + Date.now()),
+                    kategori,
+                    posyandu: document.getElementById('inp-posyandu').value.trim() || '-',
+                    namaKpm: document.getElementById('inp-kpm').value.trim(),
+                    nik: document.getElementById('inp-nik').value.trim(),
+                    namaSasaran: document.getElementById('inp-sasaran').value.trim(),
+                    jk: document.getElementById('inp-jk').value,
+                    ket: document.getElementById('inp-ket').value,
+                    tahun: document.getElementById('inp-tahun').value || activeYear,
+                    periode: document.getElementById('inp-periode').value,
+                    bulan: document.getElementById('inp-bulan').value,
+                    tanggal: document.getElementById('inp-tanggal').value,
+                    bb: isLansia ? document.getElementById('inp-bb-l').value.trim() : document.getElementById('inp-bb-bd').value.trim(),
+                    tb: isLansia ? '' : document.getElementById('inp-tb').value.trim(),
+                    lingkarKepala: isLansia ? '' : document.getElementById('inp-like').value.trim(),
+                    lingkarLengan: isLansia ? '' : document.getElementById('inp-lila').value.trim(),
+                    imunisasi: isLansia ? '' : getRadio('imunisasi'),
+                    vitA: isLansia ? '' : getRadio('vitA'),
+                    obatCacing: isLansia ? '' : getRadio('obatCacing'),
+                    tensi: isLansia ? document.getElementById('inp-tensi').value.trim() : '',
+                    gulaDarah: isLansia ? document.getElementById('inp-gd').value.trim() : ''
+                };
+
+                if (id) {
+                    const idx = records.findIndex(r => r.id === id);
+                    if (idx !== -1) records[idx] = rec;
+                    showToast('Data berhasil diperbarui!');
+                } else {
+                    records.unshift(rec);
+                    showToast('Data pemeriksaan berhasil disimpan!');
+                }
+                saveRecords();
+                renderDashboard();
+                renderRekapList();
+                openView('rekap');
+            } catch (err) {
+                console.error('Gagal menyimpan:', err);
+                showToast('Terjadi kesalahan saat menyimpan data.', 'error');
+            }
+        }
+
+        function deleteRecord(id) {
+            records = records.filter(r => r.id !== id);
+            saveRecords();
+            renderDashboard();
+            renderRekapList();
+            showToast('Data berhasil dihapus.');
+        }
+
+        // ==================== REKAP LIST & HAPUS KOLOSAL ====================
+        function getFilteredRecords(q, kat, per, thn) {
+            return records.filter(r => {
+                if (kat && r.kategori !== kat) return false;
+                if (per && r.periode !== per) return false;
+                if (thn && String(r.tahun) !== String(thn)) return false;
+                if (q) {
+                    const hay = `${r.namaKpm} ${r.namaSasaran} ${r.nik} ${r.posyandu} ${r.bulan}`.toLowerCase();
+                    if (!hay.includes(q.toLowerCase())) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderRekapList() {
+            const container = document.getElementById('rekap-list');
+            const countEl = document.getElementById('rekap-count');
+            if (!container) return;
+
+            const q = document.getElementById('filter-search')?.value || '';
+            const kat = document.getElementById('filter-kat')?.value || '';
+            const per = document.getElementById('filter-periode')?.value || '';
+            const thn = document.getElementById('filter-tahun')?.value || '';
+            const list = getFilteredRecords(q, kat, per, thn);
+
+            if (countEl) countEl.textContent = list.length;
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 shadow-sm">Belum ada data pemeriksaan yang sesuai filter.</div>`;
+                return;
+            }
+
+            const badgeColor = (k) => k === 'Balita' ? 'bg-sky-100 text-sky-700' : k === 'Lansia' ? 'bg-emerald-100 text-emerald-700' : 'bg-purple-100 text-purple-700';
+
+            container.innerHTML = list.map(r => `
+                <div class="bg-white rounded-2xl p-3.5 shadow-sm flex items-start justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${badgeColor(r.kategori)}">${esc(r.kategori)}</span>
+                            <span class="text-[10px] text-slate-400 truncate">${esc(r.posyandu || '-')}</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-900 truncate">${esc(r.namaSasaran)}</p>
+                        <p class="text-[11px] text-slate-500 truncate">KPM: ${esc(r.namaKpm)} &bull; ${esc(r.periode)}${r.bulan ? ` (${esc(r.bulan)})` : ''} &bull; <strong class="text-royal">${esc(r.tahun)}</strong></p>
+                        <p class="text-[10px] text-slate-400 mt-1">
+                            ${r.kategori === 'Lansia'
+                                ? `BB: ${esc(r.bb||'-')} kg | Tensi: ${esc(r.tensi||'-')} | GD: ${esc(r.gulaDarah||'-')}`
+                                : `BB: ${esc(r.bb||'-')} | TB: ${esc(r.tb||'-')} | LiKA: ${esc(r.lingkarKepala||'-')} | LiLA: ${esc(r.lingkarLengan||'-')}`
+                            }
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <button onclick="editRecord('${r.id}')" class="w-8 h-8 rounded-lg bg-blue-50 text-royal hover:bg-blue-100 flex items-center justify-center text-xs"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteRecord('${r.id}')" class="w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function confirmBulkDelete() {
+            const q = document.getElementById('filter-search')?.value || '';
+            const kat = document.getElementById('filter-kat')?.value || '';
+            const per = document.getElementById('filter-periode')?.value || '';
+            const thn = document.getElementById('filter-tahun')?.value || '';
+            const toDelete = getFilteredRecords(q, kat, per, thn);
+            if (toDelete.length === 0) { showToast('Tidak ada data untuk dihapus.', 'error'); return; }
+            const ids = new Set(toDelete.map(r => r.id));
+            records = records.filter(r => !ids.has(r.id));
+            saveRecords();
+            renderDashboard();
+            renderRekapList();
+            showToast(`${toDelete.length} data berhasil dihapus secara kolosal!`);
+        }
+
+        // ==================== TEMPLATE CSV & UPLOAD KOLOSAL ====================
+        function downloadTemplateCSV(kategori = 'Balita') {
+            const labelSasaran = kategori === 'Lansia' ? 'Nama Lansia' : kategori === 'Disabilitas' ? 'Nama Disabilitas' : 'Nama Balita';
+            const headers = ['Nama Pengurus', 'NIK KTP', labelSasaran];
+            const sampleRows = kategori === 'Lansia'
+                ? [['AHMAD SURYADI', "'3201170202020002", 'MBAH SURYADI']]
+                : kategori === 'Disabilitas'
+                ? [['YULIANA', "'3201170303030003", 'RIKA PUTRI']]
+                : [['SITI AMINAH', "'3201170101010001", 'MUHAMMAD ALIF']];
+
+            const csv = [headers.join(','), ...sampleRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Template_Upload_${kategori}_PKH_${activeYear}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Template ${kategori} berhasil diunduh!`);
+        }
+
+        function handleBulkUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const text = e.target.result;
+                    const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+                    if (lines.length < 2) { showToast('File CSV kosong atau tidak sesuai template.', 'error'); return; }
+
+                    // Deteksi kategori dari header kolom ke-3 atau filter aktif
+                    const headerLine = lines[0].toLowerCase();
+                    let detectedKat = document.getElementById('filter-kat')?.value || 'Balita';
+                    if (headerLine.includes('lansia')) detectedKat = 'Lansia';
+                    else if (headerLine.includes('disabilitas')) detectedKat = 'Disabilitas';
+                    else if (headerLine.includes('balita')) detectedKat = 'Balita';
+
+                    let added = 0;
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = lines[i].match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || lines[i].split(',');
+                        const clean = (val) => (val || '').replace(/^"|"$/g, '').replace(/^'/, '').trim();
+                        if (cols.length < 3) continue;
+
+                        const namaKpm = clean(cols[0]);
+                        const nik = clean(cols[1]);
+                        const namaSasaran = clean(cols[2]);
+                        if (!namaKpm && !namaSasaran) continue;
+
+                        records.unshift({
+                            id: 'rec-bulk-' + Date.now() + '-' + i,
+                            kategori: detectedKat,
+                            posyandu: '-',
+                            namaKpm: namaKpm || '-',
+                            nik: nik || '-',
+                            namaSasaran: namaSasaran || '-',
+                            jk: 'L',
+                            ket: 'KOMITMEN',
+                            tahun: activeYear,
+                            periode: 'Tahap 1',
+                            bulan: 'Januari',
+                            tanggal: new Date().toISOString().split('T')[0],
+                            bb: '', tb: '', lingkarKepala: '', lingkarLengan: '',
+                            imunisasi: detectedKat === 'Lansia' ? '' : 'Tidak',
+                            vitA: detectedKat === 'Lansia' ? '' : 'Tidak',
+                            obatCacing: detectedKat === 'Lansia' ? '' : 'Tidak',
+                            tensi: '', gulaDarah: ''
+                        });
+                        added++;
+                    }
+                    saveRecords();
+                    renderDashboard();
+                    renderRekapList();
+                    showToast(`${added} data (${detectedKat}) berhasil diupload secara kolosal!`);
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal membaca file CSV. Pastikan sesuai template.', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ==================== LAPORAN RESMI (PDF & EXCEL) ====================
+        function getReportMonths(per, list) {
+            const tahapMap = {
+                'Tahap 1': ['JANUARI', 'PEBRUARI', 'MARET'],
+                'Tahap 2': ['APRIL', 'MEI', 'JUNI'],
+                'Tahap 3': ['JULI', 'AGUSTUS', 'SEPTEMBER'],
+                'Tahap 4': ['OKTOBER', 'NOPEMBER', 'DESEMBER']
+            };
+            if (per && tahapMap[per]) return tahapMap[per];
+
+            const monthNames = ['JANUARI', 'PEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOPEMBER', 'DESEMBER'];
+            if (Array.isArray(list) && list.length > 0) {
+                const slotMonths = [null, null, null];
+                list.forEach(r => {
+                    const idx = getRecordMonthIndex(r.tanggal, r.periode, r.bulan);
+                    if (!slotMonths[idx]) {
+                        if (r.bulan) {
+                            slotMonths[idx] = r.bulan.toUpperCase();
+                        } else if (r.tanggal) {
+                            const m = parseInt(r.tanggal.split('-')[1], 10);
+                            if (!isNaN(m) && m >= 1 && m <= 12) slotMonths[idx] = monthNames[m - 1];
+                        }
+                    }
+                });
+                const fallback = ['JANUARI', 'PEBRUARI', 'MARET'];
+                return slotMonths.map((val, i) => val || fallback[i]);
+            }
+            return ['JANUARI', 'PEBRUARI', 'MARET'];
+        }
+
+        function getRecordMonthIndex(tanggal, per, bulan) {
+            const bulanMap = {
+                'Januari': 0, 'Pebruari': 1, 'Maret': 2,
+                'April': 0, 'Mei': 1, 'Juni': 2,
+                'Juli': 0, 'Agustus': 1, 'September': 2,
+                'Oktober': 0, 'Nopember': 1, 'Desember': 2
+            };
+            if (bulan && bulanMap[bulan] !== undefined) return bulanMap[bulan];
+            if (!tanggal) return 0;
+            const m = parseInt(tanggal.split('-')[1], 10);
+            if (isNaN(m)) return 0;
+            const mod = (m - 1) % 3;
+            return mod >= 0 && mod <= 2 ? mod : 0;
+        }
+
+        function buildReportTableHTML(list, kat, per) {
+            const months = getReportMonths(per, list);
+            const thead = `
+                <tr>
+                    <th rowspan="2" style="width:24px;">NO</th>
+                    <th rowspan="2" style="width:88px;">POSYANDU</th>
+                    <th rowspan="2">NAMA PENGURUS</th>
+                    <th rowspan="2" style="width:98px;">NIK KK</th>
+                    <th rowspan="2">NAMA ANAK / SASARAN</th>
+                    <th rowspan="2" style="width:24px;">JK</th>
+                    ${months.map(m => `<th colspan="7">${m}</th>`).join('')}
+                    <th rowspan="2" style="width:36px;">PARAF</th>
+                    <th rowspan="2" style="width:62px;">KET</th>
+                </tr>
+                <tr>
+                    ${months.map(() => `<th>BB</th><th>TB</th><th>LiLA</th><th>LiKE</th><th>IM</th><th>VIT</th><th>CAC</th>`).join('')}
+                </tr>`;
+
+            const tbody = list.map((r, i) => {
+                const mIdx = getRecordMonthIndex(r.tanggal, r.periode, r.bulan);
+                const monthCells = [0, 1, 2].map(idx => {
+                    if (idx !== mIdx) return `<td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>`;
+                    if (r.kategori === 'Lansia') {
+                        return `<td style="text-align:center;">${esc(r.bb || '-')}</td><td colspan="6" style="font-size:8px;">Tensi: ${esc(r.tensi || '-')} / GD: ${esc(r.gulaDarah || '-')}</td>`;
+                    }
+                    return `
+                        <td style="text-align:center;">${esc(r.bb || '-')}</td>
+                        <td style="text-align:center;">${esc(r.tb || '-')}</td>
+                        <td style="text-align:center;">${esc(r.lingkarLengan || '-')}</td>
+                        <td style="text-align:center;">${esc(r.lingkarKepala || '-')}</td>
+                        <td style="text-align:center;">${esc(r.imunisasi || '-')}</td>
+                        <td style="text-align:center;">${esc(r.vitA || '-')}</td>
+                        <td style="text-align:center;">${esc(r.obatCacing || '-')}</td>`;
+                }).join('');
+
+                return `
+                    <tr>
+                        <td style="text-align:center;">${i + 1}</td>
+                        <td>${esc(r.posyandu || '-')}</td>
+                        <td>${esc(r.namaKpm || '-')}</td>
+                        <td>'${esc(r.nik || '-')}</td>
+                        <td>${esc(r.namaSasaran || '-')}</td>
+                        <td style="text-align:center;">${esc(r.jk || '-')}</td>
+                        ${monthCells}
+                        <td style="text-align:center;">Ada</td>
+                        <td style="text-align:center;">${esc(r.ket || 'KOMITMEN')}</td>
+                    </tr>`;
+            }).join('');
+
+            return `<thead>${thead}</thead><tbody>${tbody}</tbody>`;
+        }
+
+        function buildFullReportHTML() {
+            const kat = document.getElementById('exp-kat').value;
+            const per = document.getElementById('exp-periode').value;
+            const thn = document.getElementById('exp-tahun').value;
+            const list = getFilteredRecords('', kat, per, thn);
+            const l1 = localStorage.getItem(KEY_LOGO_1) || 'https://placehold.co/70x70/0A14A8/FFFFFF?text=PKH';
+            const l2 = localStorage.getItem(KEY_LOGO_2) || 'https://placehold.co/70x70/059669/FFFFFF?text=DESA';
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            const titleKat = kat ? kat.toUpperCase() : 'BALITA, LANSIA & DISABILITAS';
+            const titlePer = per ? PERIODE_LABELS[per] : 'Semua Tahap';
+            const titleThn = thn || 'Semua Tahun';
+
+            return {
+                list, thn,
+                html: `
+                <div style="padding:16px;font-family:Arial,sans-serif;color:#111;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;border-bottom:2px solid #0B1528;padding-bottom:8px;">
+                        <img src="${l1}" style="width:52px;height:52px;object-fit:contain;">
+                        <div style="text-align:center;flex:1;">
+                            <div style="font-size:14px;font-weight:bold;">VERIFIKASI KOMITMEN KPM PKH DESA GUNUNG PICUNG KEC. PAMIJAHAN</div>
+                            <div style="font-size:11px;margin-top:2px;">FASILITAS KESEHATAN ${titleKat} &bull; Seluruh Titik Posyandu</div>
+                            <div style="font-size:11px;font-weight:bold;margin-top:2px;">${titlePer} - Tahun ${titleThn}</div>
+                        </div>
+                        <img src="${l2}" style="width:52px;height:52px;object-fit:contain;">
+                    </div>
+                    <table class="report-table">${buildReportTableHTML(list, kat, per)}</table>
+                    <div style="display:flex;justify-content:space-between;margin-top:28px;font-size:11px;padding:0 36px;">
+                        <div style="text-align:center;">
+                            <p>Mengetahui,</p>
+                            <p style="font-weight:bold;">Petugas Kesehatan / Bidan Desa</p>
+                            <div style="height:52px;"></div>
+                            <p>( ........................................ )</p>
+                            <p style="font-size:9px;">NIP / NRPK. .........................</p>
+                        </div>
+                        <div style="text-align:center;">
+                            <p>Gn. Picung, ${today}</p>
+                            <p style="font-weight:bold;">Pendamping Sosial PKH</p>
+                            <div style="height:52px;"></div>
+                            <p>( ........................................ )</p>
+                            <p style="font-size:9px;">NIK. ....................................</p>
+                        </div>
+                    </div>
+                </div>`
+            };
+        }
+
+        function downloadPDF() {
+            const { list, thn, html } = buildFullReportHTML();
+            if (list.length === 0) { showToast('Tidak ada data untuk diunduh sebagai PDF.', 'error'); return; }
+            showToast('Menyiapkan file PDF landscape...');
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = `<style>.report-table{width:100%;border-collapse:collapse;font-size:8px;}.report-table th{background:#0B1528;color:#FFE600;border:1px solid #334155;padding:4px 2px;text-align:center;}.report-table td{border:1px solid #94A3B8;padding:3px 2px;}</style>` + html;
+            html2pdf().set({
+                margin: 6,
+                filename: `Verifikasi_Faskes_PKH_Gn_Picung_${thn || 'SemuaTahun'}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+            }).from(wrapper).save();
+        }
+
+        function printReportWindow() {
+            const { list, html } = buildFullReportHTML();
+            if (list.length === 0) { showToast('Tidak ada data untuk dicetak.', 'error'); return; }
+            const win = window.open('', '_blank', 'width=1100,height=700');
+            if (!win) { showToast('Pop-up diblokir browser. Gunakan tombol Unduh PDF.', 'error'); return; }
+            win.document.write(`<html><head><title>Cetak Laporan PKH Gn. Picung</title><style>@page{size:landscape;margin:8mm;}body{font-family:Arial,sans-serif;}.report-table{width:100%;border-collapse:collapse;font-size:9px;}.report-table th{background:#0B1528 !important;color:#FFE600 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:1px solid #334155;padding:4px 2px;text-align:center;}.report-table td{border:1px solid #94A3B8;padding:3px 2px;}</style></head><body>${html}</body></html>`);
+            win.document.close();
+            setTimeout(() => { win.focus(); win.print(); }, 400);
+        }
+
+        function exportExcel() {
+            const kat = document.getElementById('exp-kat').value;
+            const per = document.getElementById('exp-periode').value;
+            const thn = document.getElementById('exp-tahun').value;
+            const list = getFilteredRecords('', kat, per, thn);
+            if (list.length === 0) { showToast('Tidak ada data untuk diexport ke Excel.', 'error'); return; }
+
+            const titleKat = kat ? kat.toUpperCase() : 'BALITA, LANSIA & DISABILITAS';
+            const titlePer = per ? PERIODE_LABELS[per] : 'Semua Tahap';
+            const titleThn = thn || 'Semua Tahun';
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            const tableInner = buildReportTableHTML(list, kat, per);
+
+            // Menggunakan tabel HTML murni tanpa <img>/flex agar Microsoft Excel 2019 tidak macet/error
+            const excelDoc = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <style>
+                        table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 10px; }
+                        th { background-color: #0B1528; color: #FFE600; border: 1px solid #334155; padding: 5px; text-align: center; }
+                        td { border: 1px solid #94A3B8; padding: 4px; mso-number-format: "\\@"; }
+                    </style>
+                </head>
+                <body>
+                    <table>
+                        <tr><td colspan="29" style="border:none;text-align:center;font-size:14px;font-weight:bold;">VERIFIKASI KOMITMEN KPM PKH DESA GUNUNG PICUNG KEC. PAMIJAHAN</td></tr>
+                        <tr><td colspan="29" style="border:none;text-align:center;font-size:11px;">FASILITAS KESEHATAN ${titleKat} - Seluruh Titik Posyandu</td></tr>
+                        <tr><td colspan="29" style="border:none;text-align:center;font-size:11px;font-weight:bold;">${titlePer} - Tahun ${titleThn}</td></tr>
+                        <tr><td colspan="29" style="border:none;"></td></tr>
+                        ${tableInner}
+                        <tr><td colspan="29" style="border:none;"></td></tr>
+                        <tr>
+                            <td colspan="6" style="border:none;text-align:center;">Mengetahui,<br><b>Petugas Kesehatan / Bidan Desa</b></td>
+                            <td colspan="17" style="border:none;"></td>
+                            <td colspan="6" style="border:none;text-align:center;">Gn. Picung, ${today}<br><b>Pendamping Sosial PKH</b></td>
+                        </tr>
+                        <tr><td colspan="29" style="border:none;height:40px;"></td></tr>
+                        <tr>
+                            <td colspan="6" style="border:none;text-align:center;">( ........................................ )<br>NIP / NRPK. .........................</td>
+                            <td colspan="17" style="border:none;"></td>
+                            <td colspan="6" style="border:none;text-align:center;">( ........................................ )<br>NIK. ....................................</td>
+                        </tr>
+                    </table>
+                </body>
+                </html>`;
+
+            const blob = new Blob(['\uFEFF' + excelDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Verifikasi_Faskes_PKH_Gn_Picung_${thn || 'SemuaTahun'}.xls`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File Excel (.xls) berhasil diunduh!');
+        }
+    </script>
+</body>
+</html>
